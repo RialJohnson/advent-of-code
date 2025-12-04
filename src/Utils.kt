@@ -133,4 +133,24 @@ fun List<List<Any>>.print2DArray() {
     }
 }
 
+fun findDivisors(n: Int): List<Int> {
+    val divisors = mutableSetOf<Int>()
+    val limit = kotlin.math.sqrt(n.toDouble()).toInt()
+    for (i in 1..limit) {
+        if (n % i == 0) {
+            divisors.add(i)
+            divisors.add(n / i)
+        }
+    }
+    return divisors.sorted()
+}
+
+// pairOf(value, index)
+fun String.highestIntAndIndex(): Pair<Int, Int>? {
+    return this.mapIndexed { idx, c -> idx to c.charToInt() }
+        .maxByOrNull { it.second }
+        ?.let { it.second to it.first }
+}
+
+
 
