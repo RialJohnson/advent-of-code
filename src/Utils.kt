@@ -152,5 +152,34 @@ fun String.highestIntAndIndex(): Pair<Int, Int>? {
         ?.let { it.second to it.first }
 }
 
+fun <T> List<T>.split(predicate: (T) -> Boolean): List<List<T>> {
+    val result = mutableListOf<MutableList<T>>()
+    var current = mutableListOf<T>()
+    for (item in this) {
+        if (predicate(item)) {
+            if (current.isNotEmpty()) result.add(current)
+            current = mutableListOf()
+        } else {
+            current.add(item)
+        }
+    }
+    if (current.isNotEmpty()) result.add(current)
+    return result
+}
+
+// given two ranges, it combines them if they overlap or returns both if they don't
+fun combineRanges(a: Pair<Long, Long>, b: Pair<Long, Long>): List<Pair<Long, Long>> {
+    val (aStart, aEnd) = a
+    val (bStart, bEnd) = b
+
+    // check if ranges overlap or touch
+    return if (aEnd + 1 >= bStart && bEnd + 1 >= aStart) {
+        listOf(Pair(minOf(aStart, bStart), maxOf(aEnd, bEnd)))
+    } else {
+        if (aStart < bStart) listOf(a, b) else listOf(b, a)
+    }
+}
+
+
 
 
