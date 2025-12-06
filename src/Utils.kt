@@ -180,6 +180,15 @@ fun combineRanges(a: Pair<Long, Long>, b: Pair<Long, Long>): List<Pair<Long, Lon
     }
 }
 
+// given a string, returns an int list of number of whitespaces between each non-whitespace char
+fun String.countWhitespaceBetweenSegments(): List<Int> {
+    val matches = Regex("\\s+").findAll(this).map { it.value.length }.toMutableList()
+    val trailing = Regex("\\s+$").find(this)?.value?.length
+    if (trailing != null && (matches.isEmpty() || trailing != matches.last())) {
+        matches.add(trailing)
+    }
+    return matches
+}
 
 
 
