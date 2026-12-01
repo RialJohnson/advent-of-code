@@ -40,6 +40,16 @@ fun sumVals(valList: List<Int>): Int {
     return total
 }
 
+fun multiplyVals(valList: List<Int>): Int {
+    var total = 1
+    valList.forEach {
+        total *= it
+    }
+
+    return total
+}
+
+
 // helpers
 fun sumValsString(valList: List<String>): Int {
     val intList = mutableListOf<Int>()
@@ -49,6 +59,17 @@ fun sumValsString(valList: List<String>): Int {
     }
 
     return sumVals(intList)
+}
+
+// helpers
+fun multiplyValsString(valList: List<String>): Int {
+    val intList = mutableListOf<Int>()
+
+    valList.forEach {
+        intList.add(it.toInt())
+    }
+
+    return multiplyVals(intList)
 }
 
 
@@ -239,3 +260,11 @@ fun distance3D(a: Point3D, b: Point3D): Double {
         (a.z - b.z).toDouble().pow(2)
     )
 }
+
+fun Map<String, Int>.sortMapByDescending() = this.toList()
+    .sortedByDescending { (_, value) -> value }
+    .toMap()
+
+fun Map<String, Int>.sortMapByAscending() = this.toList()
+    .sortedBy { (_, value) -> value }
+    .toMap()
