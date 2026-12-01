@@ -82,13 +82,13 @@ fun main() {
 
 
     // test if implementation meets criteria from the description, like:
-    val testInput1 = readInput("Day04_test")
-    val testInput2 = readInput("Day04_test")
+    val testInput1 = readInput("aoc2023/Day04_test")
+    val testInput2 = readInput("aoc2023/Day04_test")
     check(part1(testInput1) == (13).toBigInteger())
     check(part2(testInput2) == 30)
 
     // print solutions
-    val input = readInput("Day04")
+    val input = readInput("aoc2023/Day04")
     println(part1(input))
     println(part2(input))
 }

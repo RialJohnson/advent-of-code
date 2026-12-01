@@ -258,13 +258,13 @@ fun main() {
 
 
     // test if implementation meets criteria from the description, like:
-    val testInput1 = readInput("Day03_test")
-    val testInput2 = readInput("Day03_test")
+    val testInput1 = readInput("aoc2023/Day03_test")
+    val testInput2 = readInput("aoc2023/Day03_test")
     check(part1(testInput1) == 4361)
     check(part2(testInput2) == (467835).toBigInteger())
 
     // print solutions
-    val input = readInput("Day03")
+    val input = readInput("aoc2023/Day03")
     println(part1(input))
     println(part2(input))
 }

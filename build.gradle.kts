@@ -1,5 +1,16 @@
 plugins {
-    kotlin("jvm") version "1.6.0"
+    kotlin("jvm") version "2.4.21"
+}
+
+kotlin {
+    jvmToolchain(27)
+    compilerOptions {
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_26)
+    }
+}
+
+tasks.withType<JavaCompile>().configureEach {
+    options.release.set(26)
 }
 
 repositories {
@@ -17,13 +28,6 @@ tasks {
         main {
             java.srcDirs("src")
         }
-        test {
-            java.srcDirs("src/test/kotlin")
-        }
-    }
-
-    wrapper {
-        gradleVersion = "7.3"
     }
 
     test {

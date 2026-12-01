@@ -81,13 +81,13 @@ fun main() {
     }
 
     // test if implementation meets criteria from the description, like:
-    val testInput1 = readInput("Day06_test")
-    val testInput2 = readInput("Day06_test")
+    val testInput1 = readInput("aoc2023/Day06_test")
+    val testInput2 = readInput("aoc2023/Day06_test")
     check(part1(testInput1) == 288)
     check(part2(testInput2) == 71503L)
 
     // print solutions
-    val input = readInput("Day06")
+    val input = readInput("aoc2023/Day06")
     println(part1(input))
     println(part2(input))
     println(part2Math(input))
