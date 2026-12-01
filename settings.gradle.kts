@@ -1,1 +1,5 @@
-rootProject.name = "advent-of-code-2021"
+plugins {
+    id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
+}
+
+rootProject.name = "advent-of-code"

@@ -1,6 +1,8 @@
 import java.io.File
 import java.math.BigInteger
 import java.security.MessageDigest
+import kotlin.math.pow
+import kotlin.math.sqrt
 
 // checks if the unique chars are the exact same in a string, regardless of order
 fun String.charsAreTheSame(stringToMatch: String): Boolean {
@@ -190,5 +192,50 @@ fun String.countWhitespaceBetweenSegments(): List<Int> {
     return matches
 }
 
+fun List<String>.toMutableCharArrayList(): MutableList<CharArray> {
+    return this.map { it.toCharArray() }.toMutableList()
+}
 
+fun MutableList<CharArray>.print() {
+    this.forEach { charArray ->
+        println(charArray.concatToString())
+    }
+}
 
+class TreeNode<T>(
+    val value: T,
+    val children: List<TreeNode<T>> = emptyList()
+)
+
+// depth first search of a tree
+fun <T> allPathsDFS(
+    node: TreeNode<T>,
+    path: MutableList<T> = mutableListOf(),
+    result: MutableList<List<T>> = mutableListOf()
+): List<List<T>> {
+    path.add(node.value)
+    if (node.children.isEmpty()) {
+        result.add(path.toList())
+    } else {
+        for (child in node.children) {
+            allPathsDFS(child, path, result)
+        }
+    }
+    path.removeAt(path.size - 1)
+    return result
+}
+
+data class Point3D(
+    val x: Int,
+    val y: Int,
+    val z: Int
+)
+
+// distance between points in 3D space (euclidean distance)
+fun distance3D(a: Point3D, b: Point3D): Double {
+    return sqrt(
+        (a.x - b.x).toDouble().pow(2) +
+        (a.y - b.y).toDouble().pow(2) +
+        (a.z - b.z).toDouble().pow(2)
+    )
+}

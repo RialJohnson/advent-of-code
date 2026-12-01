@@ -1,25 +1,25 @@
-# advent-of-code-2021
+# Advent of Code
 
-Welcome to the Advent of Code[^aoc] Kotlin project created by [rialjohnson][github] using the [Advent of Code Kotlin Template][template] delivered by JetBrains.
+Kotlin solutions for [Advent of Code](https://adventofcode.com/).
 
-In this repository, rialjohnson is about to provide solutions for the puzzles using [Kotlin][kotlin] language.
+## Project layout
 
-If you stuck with Kotlin-specific questions or anything related to this template, check out the following resources:
+- `src/aocYYYY/` contains a year's Kotlin solutions and their input files.
+- `src/Utils.kt` contains helpers shared across years.
 
-- [Kotlin docs][docs]
-- [Kotlin Slack][slack]
-- Template [issue tracker][issues]
+To start another year, create `src/aocYYYY/` and add a `Day01.kt`, `Day01.txt`,
+and any example input files there. Use `package aocYYYY` in the Kotlin file and
+`readInput("aocYYYY/Day01")` to load its input. The Gradle source set includes
+new year folders automatically.
 
+## Building and running
 
-[^aoc]:
-    [Advent of Code][aoc] – an annual event in December since aoc2015.
-    Every year since then, with the first day of December, a programming puzzles contest is published every day for twenty-four days.
-    A set of Christmas-oriented challenges provide any input you have to use to answer using the language of your choice.
+Open the project as a Gradle project in IntelliJ IDEA and run a day's `main`
+function from the repository root. Alternatively, build from the repository
+root with `./gradlew build` (or `gradlew.bat build` on Windows).
 
-[aoc]: https://adventofcode.com
-[docs]: https://kotlinlang.org/docs/home.html
-[github]: https://github.com/rialjohnson
-[issues]: https://github.com/kotlin-hands-on/advent-of-code-kotlin-template/issues
-[kotlin]: https://kotlinlang.org
-[slack]: https://surveys.jetbrains.com/s3/kotlin-slack-sign-up
-[template]: https://github.com/kotlin-hands-on/advent-of-code-kotlin-template
+Gradle 9.9.3 runs on JDK 17 through 27, including JDK 21. The build uses a
+Java 27 toolchain; Gradle automatically downloads one if it is not installed.
+Kotlin currently supports bytecode up to Java 26, so both Kotlin and Java compile
+to that target. Set the IntelliJ Gradle JVM to a supported JDK when syncing the
+project, and set the project SDK and run-configuration JRE to JDK 27.

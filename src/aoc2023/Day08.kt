@@ -158,13 +158,13 @@ fun main() {
 
 
     // test if implementation meets criteria from the description, like:
-    val testInput1 = readInput("Day08_test")
-    val testInput2 = readInput("Day08_test2")
+    val testInput1 = readInput("aoc2023/Day08_test")
+    val testInput2 = readInput("aoc2023/Day08_test2")
     check(part1(testInput1) == 6)
     check(part2LCM(testInput2) == 6L)
 
     // print solutions
-    val input = readInput("Day08")
+    val input = readInput("aoc2023/Day08")
     println(part1(input))
     println(part2LCM(input))
 }
